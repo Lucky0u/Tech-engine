@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tech Engine & Chat Chat — v1.2.0</title>
+  <title>Tech Engine & Chat Chat — v1.2.5</title>
   <style>
     :root {
       --glass-blur: 24px;
@@ -184,7 +184,7 @@
     .games-corner-launcher { left: 24px; }
     .corner-launcher-btn svg { width: 34px; height: 34px; }
 
-    /* ARCADE HUB (ZERO-IFRAME NATIVE GAMES — SMOOTH & RESPONSIVE) */
+    /* ARCADE HUB */
     .games-arcade-overlay {
       position: fixed; inset: 0; z-index: 1550; background: rgba(2, 6, 23, 0.88); backdrop-filter: blur(18px);
       display: none; align-items: center; justify-content: center; padding: 16px;
@@ -240,7 +240,7 @@
     .mem-card { width: 68px; height: 68px; border-radius: 14px; background: #1e293b; border: 2px solid rgba(255, 255, 255, 0.16); display: flex; align-items: center; justify-content: center; font-size: 28px; cursor: pointer; transition: transform 0.15s; }
     .mem-card.matched { border-color: #10b981; background: rgba(16, 185, 129, 0.18); }
 
-    /* POLISHED CHAT CHAT UI */
+    /* CHAT CHAT UI */
     #chat-chat-wrapper { position: fixed; inset: 0; z-index: 1600; display: none; background: rgba(3, 7, 18, 0.55); backdrop-filter: blur(12px); }
     #chat-chat-wrapper.open { display: flex; }
     .app-container { display: flex; width: 100vw; height: 100vh; position: relative; z-index: 2; padding: 12px; gap: 12px; }
@@ -399,7 +399,7 @@
     </div>
     <div class="te-clock-container">
       <div class="te-clock-time" id="te-live-clock">12:00:00</div>
-      <div class="te-clock-date" id="te-live-date">THURSDAY, DECEMBER 3</div>
+      <div class="te-clock-date" id="te-live-date">FRIDAY, DECEMBER 4</div>
     </div>
     <div class="te-search-bar">
       <span>🔍</span>
@@ -456,7 +456,6 @@
         <button class="arcade-tab-btn" type="button" onclick="switchArcadeGame('memory', this)">🧠 Memory Match</button>
       </div>
       <div class="arcade-stage">
-        <!-- NATIVE BLOCK BLAST -->
         <div class="mini-game-panel active" id="panel-blockblast">
           <div style="display:flex; justify-content:space-between; align-items:center; width:312px; font-weight:800; font-size:15px;">
             <span>Score: <strong id="bb-score" style="color:var(--accent);">0</strong></span>
@@ -471,7 +470,6 @@
           </div>
         </div>
 
-        <!-- NATIVE 2048 -->
         <div class="mini-game-panel" id="panel-g2048">
           <div style="display:flex; justify-content:space-between; align-items:center; width:304px; font-weight:800; font-size:14px;">
             <span>Score: <strong id="g2048-score" style="color:var(--accent);">0</strong></span>
@@ -488,7 +486,6 @@
           </div>
         </div>
 
-        <!-- NATIVE SNAKE -->
         <div class="mini-game-panel" id="panel-snake">
           <div style="display:flex; justify-content:space-between; align-items:center; width:304px; font-weight:800; font-size:14px;">
             <span>Score: <strong id="snake-score" style="color:var(--accent);">0</strong></span>
@@ -505,7 +502,6 @@
           </div>
         </div>
 
-        <!-- NATIVE MEMORY -->
         <div class="mini-game-panel" id="panel-memory">
           <div style="display:flex; justify-content:space-between; align-items:center; width:302px; font-weight:800; font-size:14px;">
             <span>Moves: <strong id="mem-moves" style="color:var(--accent);">0</strong></span>
@@ -530,8 +526,8 @@
   <!-- SETTINGS & THEMES MODAL -->
   <div class="modal-overlay" id="settings-modal" style="display: none;">
     <div class="auth-box">
-      <h2>⚙️ Settings & Festive Themes</h2>
-      <p>Customize your profile or release festive themes to everyone</p>
+      <h2>⚙️ Settings & Themes</h2>
+      <p id="settings-subtitle">Customize your profile and active theme</p>
       <div class="settings-tabs">
         <button class="tab-btn active" type="button" onclick="switchSettingsTab('tab-profile', this)">Avatar</button>
         <button class="tab-btn" type="button" onclick="switchSettingsTab('tab-custom', this)">Status</button>
@@ -559,16 +555,16 @@
       </div>
       <div class="tab-content" id="tab-theme">
         <div class="form-group">
-          <label>Select Active Theme</label>
+          <label>Select Available Theme</label>
           <select id="theme-select"></select>
         </div>
         <button class="auth-btn" type="button" onclick="saveChatTheme()">Apply Theme</button>
         <div id="owner-theme-release-panel" style="display: none; margin-top: 18px; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 14px;">
           <div style="display:flex; justify-content:space-between; align-items:center;">
-            <label style="font-size: 11px; font-weight: 700; color: var(--accent); text-transform: uppercase;">👑 Release Holiday Themes</label>
+            <label style="font-size: 11px; font-weight: 700; color: var(--accent); text-transform: uppercase;">👑 Owner Only: Release Themes to Users</label>
             <span id="theme-release-feedback" style="font-size:11px; color:#34d399;"></span>
           </div>
-          <div class="modal-item-list" id="theme-release-toggles" style="max-height: 200px; margin-top:8px;"></div>
+          <div class="modal-item-list" id="theme-release-toggles" style="max-height: 210px; margin-top:8px;"></div>
         </div>
       </div>
       <button class="auth-btn cancel-btn" type="button" onclick="closeSettingsModal()">Close</button>
@@ -635,7 +631,7 @@
     <div class="app-container">
       <div class="sidebar glass-panel">
         <div class="top-version-banner">
-          <span>v1.2.0</span>
+          <span>v1.2.5</span>
           <span style="cursor:pointer; color:var(--accent); font-weight:700;" onclick="openSettingsModal('tab-theme')">🎨 Themes</span>
         </div>
         <div class="brand">
@@ -735,7 +731,14 @@
     /* 1-ON-1 CALLING STATE */
     let inVoiceCall = false, isMuted = false, activeCallPeer = null;
     let incomingOfferPayload = null, localAudioStream = null, peerConnection = null;
-    const RTC_CONFIG = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }] };
+    let pendingIceCandidates = [];
+    const RTC_CONFIG = {
+      iceServers: [
+        { urls: 'stun:stun.l.google.com:19302' },
+        { urls: 'stun:stun1.l.google.com:19302' },
+        { urls: 'stun:stun2.l.google.com:19302' }
+      ]
+    };
 
     const MASTER_THEMES = [
       { id: 'theme-default', label: '🌟 Golden Horizon', defaultReleased: true },
@@ -758,6 +761,18 @@
       'https://api.dicebear.com/7.x/avataaars/svg?seed=Alex',
       'https://api.dicebear.com/7.x/avataaars/svg?seed=Sam'
     ];
+
+    /* STRICT OWNER-ONLY CHECK: ONLY ROLE === 'owner' CAN SEE/USE/RELEASE UNRELEASED THEMES */
+    function isStrictOwner() {
+      if (!activeUser) return false;
+      return String(activeUser.role || '').trim().toLowerCase() === 'owner';
+    }
+
+    function canUserUseTheme(themeId) {
+      if (isStrictOwner()) return true;
+      const entry = themeCatalogState.find(t => t.id === themeId);
+      return Boolean(entry && entry.is_released);
+    }
 
     function initSupabase() {
       if (client) return client;
@@ -825,7 +840,8 @@
     window.addEventListener('load', async () => {
       startLiveClock();
       initParticles();
-      applyGlobalTheme(safeStorage.getItem('cc_my_theme') || 'theme-default');
+      // Always start with default theme until user role & released themes are verified
+      document.body.className = 'theme-default';
       try { channelLocks = JSON.parse(safeStorage.getItem('cc_channel_locks') || '{}'); } catch (e) {}
       const sb = initSupabase();
       const savedUserKey = safeStorage.getItem('cc_active_username');
@@ -836,7 +852,7 @@
       document.getElementById('auth-modal').style.display = 'flex';
     });
 
-    function unlockWorkspace() {
+    async function unlockWorkspace() {
       document.getElementById('auth-modal').style.display = 'none';
       document.getElementById('tech-engine-view').classList.add('unlocked');
       document.getElementById('corner-chat-btn').classList.add('unlocked');
@@ -846,18 +862,22 @@
       updateProfileUI();
       initGlobalSyncChannel();
       initPresence();
+      await loadReleasedThemes();
+      const savedTheme = safeStorage.getItem('cc_my_theme') || 'theme-default';
+      applyGlobalTheme(savedTheme);
+
       fetchAllAccounts().then(() => fetchChannels());
-      loadReleasedThemes();
       fetchMessages();
 
       setInterval(fetchMessages, 2200);
       setInterval(fetchChannels, 5000);
-      setInterval(loadReleasedThemes, 5000);
+      setInterval(loadReleasedThemes, 4500);
       setInterval(() => { if (presenceChannel) trackUserPresence(); }, 12000);
     }
 
     function updateProfileUI() {
       document.getElementById('my-username').textContent = activeUser.username;
+      document.getElementById('my-user-role').textContent = isStrictOwner() ? '👑 Owner' : (activeUser.custom_status || 'Online');
       const dot = document.getElementById('my-status-dot');
       if (dot) dot.className = `status-dot ${activeUser.custom_status || 'online'}`;
       const av = document.getElementById('my-avatar');
@@ -875,6 +895,7 @@
       if (presenceChannel) { presenceChannel.untrack(); presenceChannel.unsubscribe(); presenceChannel = null; }
       safeStorage.removeItem('cc_active_username');
       activeUser = null;
+      document.body.className = 'theme-default';
       document.getElementById('chat-chat-wrapper').classList.remove('open');
       document.getElementById('tech-engine-view').classList.remove('unlocked');
       document.getElementById('corner-chat-btn').classList.remove('unlocked');
@@ -888,7 +909,7 @@
     function initPresence() {
       if (!client || !activeUser) return;
       if (presenceChannel) presenceChannel.unsubscribe();
-      presenceChannel = client.channel('cc-live-online-v4', { config: { presence: { key: activeUser.username } } });
+      presenceChannel = client.channel('cc-live-online-v5', { config: { presence: { key: activeUser.username } } });
       presenceChannel
         .on('presence', { event: 'sync' }, renderTrueOnlineUsers)
         .on('presence', { event: 'join' }, renderTrueOnlineUsers)
@@ -939,7 +960,7 @@
     }
 
     /* =========================================================
-       1-ON-1 CALLING (RINGS TARGET EVEN IF GOOGLE SITES BLOCKS MIC)
+       1-ON-1 CALLING (FIXED ICE QUEUE + AUDIO UNLOCK)
        ========================================================= */
     function handleHeaderCallButton() {
       if (inVoiceCall) { endOneOnOneCall(true); return; }
@@ -965,32 +986,70 @@
     }
     function closeCallPickerModal() { document.getElementById('call-picker-modal').style.display = 'none'; }
 
+    function unlockRemoteAudioElement() {
+      const remoteAudio = document.getElementById('remote-call-audio');
+      if (!remoteAudio) return;
+      remoteAudio.muted = false;
+      remoteAudio.volume = 1.0;
+      remoteAudio.play().catch(() => {});
+    }
+
+    async function flushPendingIceCandidates() {
+      if (!peerConnection || !peerConnection.remoteDescription) return;
+      while (pendingIceCandidates.length > 0) {
+        const candidate = pendingIceCandidates.shift();
+        try { await peerConnection.addIceCandidate(new RTCIceCandidate(candidate)); } catch (e) {}
+      }
+    }
+
     async function setupWebRTCPeer(targetUsername) {
+      pendingIceCandidates = [];
       peerConnection = new RTCPeerConnection(RTC_CONFIG);
       const micWarn = document.getElementById('voice-mic-warning');
       micWarn.style.display = 'none';
 
       try {
-        localAudioStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        localAudioStream.getTracks().forEach(track => peerConnection.addTrack(track, localAudioStream));
+        localAudioStream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+          video: false
+        });
+        localAudioStream.getTracks().forEach(track => {
+          track.enabled = true;
+          peerConnection.addTrack(track, localAudioStream);
+        });
       } catch (err) {
-        // Google Sites iframes often lack allow="microphone"; continue call signaling in listen-only mode
         peerConnection.addTransceiver('audio', { direction: 'recvonly' });
-        micWarn.textContent = '⚠️ Google Sites blocked mic access in this frame (listen-only mode). Open the site directly in a full browser tab to speak.';
+        micWarn.textContent = '⚠️ Microphone blocked on this device (listen-only mode). Click the lock icon in the URL bar to allow Microphone.';
         micWarn.style.display = 'block';
       }
 
       peerConnection.ontrack = (event) => {
         const remoteAudio = document.getElementById('remote-call-audio');
-        if (remoteAudio && event.streams && event.streams[0]) {
-          remoteAudio.srcObject = event.streams[0];
-          remoteAudio.play().catch(() => {});
-        }
+        if (!remoteAudio) return;
+        const stream = (event.streams && event.streams[0]) ? event.streams[0] : new MediaStream([event.track]);
+        remoteAudio.srcObject = stream;
+        remoteAudio.muted = false;
+        remoteAudio.volume = 1.0;
+        remoteAudio.play().catch(() => {});
+        document.getElementById('voice-status-text').textContent = `🔊 Live Audio Connected with ${targetUsername}`;
+      };
+
+      peerConnection.onconnectionstatechange = () => {
+        if (!peerConnection) return;
+        const state = peerConnection.connectionState;
+        const statusEl = document.getElementById('voice-status-text');
+        if (state === 'connected') statusEl.textContent = `🔊 Live Audio Connected with ${targetUsername}`;
+        else if (state === 'connecting') statusEl.textContent = `⏳ Connecting audio with ${targetUsername}...`;
+        else if (state === 'failed') statusEl.textContent = `❌ Audio route failed (network firewall may block P2P UDP).`;
       };
 
       peerConnection.onicecandidate = (event) => {
         if (event.candidate && globalSyncChannel) {
-          globalSyncChannel.send({ type: 'broadcast', event: 'CALL_ICE', payload: { from: activeUser.username, to: targetUsername, candidate: event.candidate } });
+          globalSyncChannel.send({
+            type: 'broadcast',
+            event: 'CALL_ICE',
+            payload: { from: activeUser.username, to: targetUsername, candidate: event.candidate.toJSON() }
+          });
         }
       };
     }
@@ -999,6 +1058,7 @@
       if (!targetUsername || targetUsername.toLowerCase() === activeUser.username.toLowerCase()) return;
       if (inVoiceCall) endOneOnOneCall(true);
 
+      unlockRemoteAudioElement();
       await setupWebRTCPeer(targetUsername);
       inVoiceCall = true;
       isMuted = false;
@@ -1010,11 +1070,15 @@
       headerBtn.textContent = '🔴 End Call';
       headerBtn.classList.add('active');
 
-      const offer = await peerConnection.createOffer();
+      const offer = await peerConnection.createOffer({ offerToReceiveAudio: true });
       await peerConnection.setLocalDescription(offer);
 
       if (globalSyncChannel) {
-        await globalSyncChannel.send({ type: 'broadcast', event: 'CALL_OFFER', payload: { from: activeUser.username, to: targetUsername, offer } });
+        await globalSyncChannel.send({
+          type: 'broadcast',
+          event: 'CALL_OFFER',
+          payload: { from: activeUser.username, to: targetUsername, offer: { type: offer.type, sdp: offer.sdp } }
+        });
       }
     }
 
@@ -1025,6 +1089,7 @@
       const offer = incomingOfferPayload.offer;
       incomingOfferPayload = null;
 
+      unlockRemoteAudioElement();
       openChatChat();
       await setupWebRTCPeer(caller);
       inVoiceCall = true;
@@ -1032,17 +1097,23 @@
       activeCallPeer = caller;
 
       document.getElementById('voice-stage-dock').style.display = 'flex';
-      document.getElementById('voice-status-text').textContent = `🎙️ Connected with ${caller}`;
+      document.getElementById('voice-status-text').textContent = `⏳ Connecting audio with ${caller}...`;
       const headerBtn = document.getElementById('header-voice-btn');
       headerBtn.textContent = '🔴 End Call';
       headerBtn.classList.add('active');
 
       await peerConnection.setRemoteDescription(new RTCSessionDescription(offer));
+      await flushPendingIceCandidates();
+
       const answer = await peerConnection.createAnswer();
       await peerConnection.setLocalDescription(answer);
 
       if (globalSyncChannel) {
-        await globalSyncChannel.send({ type: 'broadcast', event: 'CALL_ANSWER', payload: { from: activeUser.username, to: caller, answer } });
+        await globalSyncChannel.send({
+          type: 'broadcast',
+          event: 'CALL_ANSWER',
+          payload: { from: activeUser.username, to: caller, answer: { type: answer.type, sdp: answer.sdp } }
+        });
       }
     }
 
@@ -1058,7 +1129,7 @@
       if (notifyPeer && activeCallPeer && globalSyncChannel) {
         globalSyncChannel.send({ type: 'broadcast', event: 'CALL_END', payload: { from: activeUser.username, to: activeCallPeer } });
       }
-      inVoiceCall = false; isMuted = false; activeCallPeer = null;
+      inVoiceCall = false; isMuted = false; activeCallPeer = null; pendingIceCandidates = [];
       if (localAudioStream) { localAudioStream.getTracks().forEach(t => t.stop()); localAudioStream = null; }
       if (peerConnection) { peerConnection.close(); peerConnection = null; }
       document.getElementById('voice-stage-dock').style.display = 'none';
@@ -1076,24 +1147,28 @@
     }
 
     /* =========================================================
-       THEMES & GLOBAL SYNC
+       STRICT OWNER-ONLY THEMES & RELEASE GATE
        ========================================================= */
     function applyGlobalTheme(themeId) {
-      document.body.className = themeId;
-      safeStorage.setItem('cc_my_theme', themeId);
+      // Block anyone except the Owner from applying an unreleased theme
+      const safeTheme = canUserUseTheme(themeId) ? themeId : 'theme-default';
+      document.body.className = safeTheme;
+      safeStorage.setItem('cc_my_theme', safeTheme);
       const labelEl = document.getElementById('te-active-theme-label');
-      if (labelEl) labelEl.textContent = (THEME_LABELS[themeId] || themeId).replace(/^[^\s]+\s/, '');
+      if (labelEl) labelEl.textContent = (THEME_LABELS[safeTheme] || safeTheme).replace(/^[^\s]+\s/, '');
     }
 
     function initGlobalSyncChannel() {
       if (!client || globalSyncChannel) return;
-      globalSyncChannel = client.channel('cc-global-realtime-v4');
+      globalSyncChannel = client.channel('cc-global-realtime-v5');
       globalSyncChannel
         .on('broadcast', { event: 'THEMES_RELEASED_ALL' }, ({ payload }) => {
           if (payload && Array.isArray(payload.themes)) {
             themeCatalogState = payload.themes;
             safeStorage.setItem('cc_released_themes_cache', JSON.stringify(themeCatalogState));
             renderThemeUI();
+            const currentTheme = safeStorage.getItem('cc_my_theme') || 'theme-default';
+            if (!canUserUseTheme(currentTheme)) applyGlobalTheme('theme-default');
           }
         })
         .on('broadcast', { event: 'CALL_OFFER' }, ({ payload }) => {
@@ -1106,12 +1181,18 @@
           if (!activeUser || !payload || payload.to.toLowerCase() !== activeUser.username.toLowerCase()) return;
           if (peerConnection && payload.answer) {
             await peerConnection.setRemoteDescription(new RTCSessionDescription(payload.answer));
-            document.getElementById('voice-status-text').textContent = `🎙️ Connected with ${payload.from}`;
+            await flushPendingIceCandidates();
+            document.getElementById('voice-status-text').textContent = `⏳ Connecting audio with ${payload.from}...`;
           }
         })
         .on('broadcast', { event: 'CALL_ICE' }, async ({ payload }) => {
           if (!activeUser || !payload || payload.to.toLowerCase() !== activeUser.username.toLowerCase()) return;
-          if (peerConnection && payload.candidate) { try { await peerConnection.addIceCandidate(new RTCIceCandidate(payload.candidate)); } catch (e) {} }
+          if (!payload.candidate) return;
+          if (peerConnection && peerConnection.remoteDescription) {
+            try { await peerConnection.addIceCandidate(new RTCIceCandidate(payload.candidate)); } catch (e) {}
+          } else {
+            pendingIceCandidates.push(payload.candidate);
+          }
         })
         .on('broadcast', { event: 'CALL_END' }, ({ payload }) => {
           if (!activeUser || !payload || payload.to.toLowerCase() !== activeUser.username.toLowerCase()) return;
@@ -1119,12 +1200,6 @@
           endOneOnOneCall(false);
         })
         .subscribe();
-    }
-
-    function isUserThemeOwner() {
-      if (!activeUser) return false;
-      const r = (activeUser.role || '').toLowerCase();
-      return r === 'owner' || r === 'co-owner' || r === 'admin';
     }
 
     async function loadReleasedThemes() {
@@ -1136,36 +1211,63 @@
         }
       }
       renderThemeUI();
+      const currentTheme = safeStorage.getItem('cc_my_theme') || 'theme-default';
+      if (!canUserUseTheme(currentTheme)) applyGlobalTheme('theme-default');
     }
 
     function renderThemeUI() {
-      const isOwner = isUserThemeOwner();
+      const ownerMode = isStrictOwner();
       const select = document.getElementById('theme-select');
       if (!select) return;
-      const visibleThemes = isOwner ? themeCatalogState : themeCatalogState.filter(t => t.is_released);
-      select.innerHTML = visibleThemes.map(t => `<option value="${t.id}">${escapeHtml(t.label)}</option>`).join('');
+
+      // Non-owners ONLY see themes where is_released === true; Owner sees all themes
+      const visibleThemes = ownerMode ? themeCatalogState : themeCatalogState.filter(t => t.is_released);
+      select.innerHTML = visibleThemes.map(t =>
+        `<option value="${t.id}">${escapeHtml(t.label)}${ownerMode && !t.is_released ? ' (Owner Preview — Hidden from Users)' : ''}</option>`
+      ).join('');
+
       const savedTheme = safeStorage.getItem('cc_my_theme') || 'theme-default';
-      if (visibleThemes.some(t => t.id === savedTheme)) select.value = savedTheme;
+      if (visibleThemes.some(t => t.id === savedTheme)) {
+        select.value = savedTheme;
+      } else {
+        applyGlobalTheme('theme-default');
+        select.value = 'theme-default';
+      }
 
       const ownerPanel = document.getElementById('owner-theme-release-panel');
-      if (isOwner && ownerPanel) {
-        ownerPanel.style.display = 'block';
-        document.getElementById('theme-release-toggles').innerHTML = themeCatalogState.map(t => `
-          <div class="modal-item-row" style="cursor:default;">
-            <span style="font-size:13px;">${escapeHtml(t.label)}</span>
-            <button class="action-btn" type="button" style="background:${t.is_released ? '#10b981' : '#334155'}; color:${t.is_released ? '#030712' : '#fff'};" onclick="toggleThemeRelease('${t.id}', ${!t.is_released})">
-              ${t.is_released ? '✅ Released' : '🔒 Hidden'}
-            </button>
-          </div>
-        `).join('');
+      if (ownerPanel) {
+        if (ownerMode) {
+          ownerPanel.style.display = 'block';
+          document.getElementById('theme-release-toggles').innerHTML = themeCatalogState.map(t => `
+            <div class="modal-item-row" style="cursor:default;">
+              <span style="font-size:13px;">${escapeHtml(t.label)}</span>
+              <button class="action-btn" type="button"
+                style="background:${t.is_released ? '#10b981' : '#334155'}; color:${t.is_released ? '#030712' : '#fff'}; min-width:105px;"
+                onclick="toggleThemeRelease('${t.id}', ${!t.is_released})">
+                ${t.is_released ? '✅ Released' : '🔒 Hidden'}
+              </button>
+            </div>
+          `).join('');
+        } else {
+          // Completely hide and empty the release panel for anyone who is not the Owner
+          ownerPanel.style.display = 'none';
+          document.getElementById('theme-release-toggles').innerHTML = '';
+        }
       }
     }
 
     async function toggleThemeRelease(themeId, newState) {
+      // Hard guard: reject any attempt to release/hide themes if not strict Owner
+      if (!isStrictOwner()) return;
+
       const target = themeCatalogState.find(t => t.id === themeId);
       if (!target) return;
       target.is_released = newState;
       renderThemeUI();
+
+      const fb = document.getElementById('theme-release-feedback');
+      if (fb) fb.textContent = 'Syncing...';
+
       if (client) {
         const releasedIds = themeCatalogState.filter(t => t.is_released).map(t => t.id);
         const { data: existingSys } = await client.from('channels').select('name').eq('name', '__system_released_themes__').maybeSingle();
@@ -1173,10 +1275,15 @@
         else await client.from('channels').insert([{ name: '__system_released_themes__', is_locked: true, allowed_users: releasedIds }]);
         if (globalSyncChannel) await globalSyncChannel.send({ type: 'broadcast', event: 'THEMES_RELEASED_ALL', payload: { themes: themeCatalogState } });
       }
+
+      if (fb) {
+        fb.textContent = newState ? '✅ Released to everyone!' : '🔒 Hidden from users';
+        setTimeout(() => { if (fb) fb.textContent = ''; }, 2500);
+      }
     }
 
     /* =========================================================
-       WORKING IN-APP BROWSER / SEARCH ENGINE
+       IN-APP BROWSER / SEARCH ENGINE
        ========================================================= */
     let browserHistory = [];
     function quickSearch(q) {
@@ -1300,7 +1407,6 @@
       if (gameId === 'memory') initMemoryGame();
     }
 
-    /* NATIVE BLOCK BLAST */
     const BB_SHAPES = [[[1]], [[1,1]], [[1],[1]], [[1,1,1]], [[1],[1],[1]], [[1,1],[1,1]], [[1,1,1],[0,1,0]], [[1,0],[1,0],[1,1]]];
     let bbGrid = [], bbDock = [null, null, null], bbScore = 0, bbBest = 0, bbDrag = null;
     function initBlockBlastBoard() {
@@ -1361,7 +1467,7 @@
       document.getElementById('bb-best').textContent = bbBest;
       document.getElementById('bb-cloud-status').textContent = `👑 Best: ${bbBest}`;
     }
-    function getBBDropCoords(clientX, clientY) {
+    function getBBDropCoords() {
       const board = document.getElementById('bb-board').getBoundingClientRect();
       const proxy = document.getElementById('bb-drag-proxy').getBoundingClientRect();
       const col = Math.round((proxy.left - board.left) / (board.width / 8));
@@ -1382,13 +1488,12 @@
       const proxy = document.getElementById('bb-drag-proxy');
       proxy.style.left = e.clientX + 'px';
       proxy.style.top = e.clientY + 'px';
-      const coords = getBBDropCoords(e.clientX, e.clientY);
-      renderBlockBlast(coords || []);
+      renderBlockBlast(getBBDropCoords() || []);
     });
-    window.addEventListener('pointerup', (e) => {
+    window.addEventListener('pointerup', () => {
       if (!bbDrag) return;
       document.getElementById('bb-drag-proxy').style.display = 'none';
-      const coords = getBBDropCoords(e.clientX, e.clientY);
+      const coords = getBBDropCoords();
       if (coords) {
         coords.forEach(([r, c]) => { bbGrid[r][c] = 1; bbScore += 10; });
         const fullRows = [], fullCols = [];
@@ -1404,7 +1509,6 @@
       renderBlockBlast();
     });
 
-    /* NATIVE 2048 WITH FULL SLIDE & MERGE */
     let board2048 = [], score2048 = 0;
     function init2048() { board2048 = Array.from({ length: 4 }, () => Array(4).fill(0)); score2048 = 0; add2048(); add2048(); render2048(); }
     function add2048() {
@@ -1444,7 +1548,6 @@
       document.getElementById('g2048-board').innerHTML = board2048.flat().map(v => `<div class="g2048-cell" style="background:${colors[v] || 'rgba(15,23,42,0.85)'};">${v || ''}</div>`).join('');
     }
 
-    /* NATIVE SNAKE */
     let snakeLoop = null, snakeDir = { x: 1, y: 0 };
     function setSnakeDir(dx, dy) {
       if (dx !== 0 && snakeDir.x !== -dx) snakeDir = { x: dx, y: 0 };
@@ -1472,7 +1575,6 @@
       }, 115);
     }
 
-    /* NATIVE MEMORY */
     let memCards = [], memFlipped = [], memMoves = 0;
     function initMemoryGame() {
       const icons = ['🎄', '🎃', '🎆', '💘', '☘️', '🐣', '🚀', '💎'];
@@ -1689,7 +1791,15 @@
       if (client) await client.from('accounts').update({ custom_status: activeUser.custom_status }).eq('username', activeUser.username);
       updateProfileUI(); trackUserPresence(); closeSettingsModal();
     }
-    function saveChatTheme() { applyGlobalTheme(document.getElementById('theme-select').value); closeSettingsModal(); }
+    function saveChatTheme() {
+      const chosen = document.getElementById('theme-select').value;
+      if (!canUserUseTheme(chosen)) {
+        applyGlobalTheme('theme-default');
+      } else {
+        applyGlobalTheme(chosen);
+      }
+      closeSettingsModal();
+    }
 
     function toggleEmojiPopover() { const p = document.getElementById('emoji-popover'); p.style.display = p.style.display === 'none' ? 'grid' : 'none'; }
     function insertEmoji(e) { document.getElementById('chat-input').value += e; toggleEmojiPopover(); }
